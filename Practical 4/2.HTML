@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error Handling</title>
+</head>
+<body>
+    <script>
+        try
+            {
+            let data = JSON.parse("invalid json");
+            }
+            catch (err)
+            {
+            console.log("JSON Parse Error:", err.message);
+        }
+    </script>
+</body>
+</html>

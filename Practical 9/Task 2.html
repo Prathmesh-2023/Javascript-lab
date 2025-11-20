@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Theme and Font Saver</title>
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  transition: background-color 0.5s, color 0.5s;
+}
+.dark { background-color: #121212; color: white; }
+.light { background-color: #fff; color: black; }
+select, button {
+  margin: 10px;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<h2>Theme & Font Preference</h2>
+<button id="toggleTheme">Toggle Theme</button>
+<select id="fontSize">
+  <option value="small">Small</option>
+  <option value="medium">Medium</option>
+  <option value="large">Large</option>
+</select>
+
+<script>
+const body = document.body;
+const themeBtn = document.getElementById("toggleTheme");
+const fontSelect = document.getElementById("fontSize");
+
+const savedTheme = localStorage.getItem("theme") || "light";
+const savedFont = localStorage.getItem("fontSize") || "medium";
+
+body.classList.add(savedTheme);
+body.style.fontSize = savedFont;
+fontSelect.value = savedFont;
+themeBtn.textContent = savedTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+
+themeBtn.addEventListener("click", () => {
+  const newTheme = body.classList.contains("dark") ? "light" : "dark";
+  body.className = newTheme;
+  localStorage.setItem("theme", newTheme);
+  themeBtn.textContent = newTheme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode";
+});
+
+fontSelect.addEventListener("change", () => {
+  const size = fontSelect.value;
+  body.style.fontSize = size;
+  localStorage.setItem("fontSize", size);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Admission Form</title>
+<style>
+  body { font-family: Arial; margin: 20px;}
+  form { width: 320px; margin: auto; }
+  label { display: block; margin-top: 10px; }
+  input, select { width: 100%; padding: 6px; }
+  span { font-size: 12px; color: red; }
+  input.valid { border: 1px solid green; }
+  input.invalid { border: 1px solid red; }
+  #success { color: green; font-weight: bold; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<h2 style="text-align: center;">FitZone Gym Admission Form</h2>
+<form id="gymForm" novalidate>
+  <label>Full Name:</label>
+  <input type="text" id="name">
+  <span id="nameMsg"></span>
+
+  <label>Email:</label>
+  <input type="email" id="email">
+  <span id="emailMsg"></span>
+
+  <label>Age:</label>
+  <input type="number" id="age">
+  <span id="ageMsg"></span>
+
+  <label>Gender:</label>
+  Male <input type="radio" name="gender" value="Male">
+  Female <input type="radio" name="gender" value="Female"> 
+  <span id="genderMsg"></span>
+
+  <label>Membership Type:</label>
+  <select id="membership">
+    <option value="">Select</option>
+    <option>Monthly</option>
+    <option>Quarterly</option>
+    <option>Yearly</option>
+  </select>
+  <span id="membershipMsg"></span>
+
+  <label>Password:</label>
+  <input type="password" id="password">
+  <span id="passwordMsg"></span>
+
+  <label>Confirm Password:</label>
+  <input type="password" id="confirm">
+  <span id="confirmMsg"></span>
+
+  <label>Phone:</label>
+  <input type="text" id="phone">
+  <span id="phoneMsg"></span>
+
+  <label>Date of Birth:</label>
+  <input type="date" id="dob">
+  <span id="dobMsg"></span>
+
+  <label>Profile Photo:</label>
+  <input type="file" id="photo" accept=".jpg,.png">
+  <span id="photoMsg"></span>
+
+  <label><input type="checkbox" id="terms"> I agree to the terms</label>
+  <span id="termsMsg"></span>
+
+  <button type="submit">Submit</button>
+  <button type="reset">Reset</button>
+  <div id="success"></div>
+</form>
+
+<script>
+const form = document.getElementById("gymForm");
+
+form.addEventListener("input", validate);
+form.addEventListener("change", validate);
+form.addEventListener("submit", submitForm);
+form.addEventListener("reset", () => {
+  document.querySelectorAll("span").forEach(s => s.textContent = "");
+  document.getElementById("success").textContent = "";
+});
+
+function validate(e) {
+  const id = e.target.id;
+  const val = e.target.value.trim();
+
+  if (id === "name") {
+    msg("nameMsg", /^[A-Za-z ]{3,}$/.test(val), "Enter at least 3 letters");
+  }
+  if (id === "email") {
+    msg("emailMsg", /^[^@]+@[^@]+\.[a-z]{2,3}$/.test(val), "Invalid email");
+  }
+  if (id === "age") {
+    msg("ageMsg", val >= 18 && val <= 60, "Age 18–60 only");
+  }
+  if (id === "membership") {
+    msg("membershipMsg", val !== "", "Select membership");
+  }
+  if (id === "password") {
+    msg("passwordMsg", /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{6,}$/.test(val),
+        "Weak password");
+  }
+  if (id === "confirm") {
+    msg("confirmMsg", val === document.getElementById("password").value,
+        "Passwords must match");
+  }
+  if (id === "phone") {
+    msg("phoneMsg", /^\d{10}$/.test(val), "Enter 10 digits");
+  }
+  if (id === "dob") {
+    msg("dobMsg", new Date(val) < new Date(), "Invalid date");
+  }
+  if (id === "photo") {
+    const file = e.target.files[0];
+    if (!file) return;
+    const ok = (["image/jpeg","image/png"].includes(file.type) && file.size <= 1024*1024);
+    msg("photoMsg", ok, "Only JPG/PNG ≤ 1MB");
+  }
+}
+
+function submitForm(e) {
+  e.preventDefault();
+  const gender = document.querySelector('input[name="gender"]:checked');
+  const terms = document.getElementById("terms").checked;
+
+  if (!gender) msg("genderMsg", false, "Select gender"); else msg("genderMsg", true, "");
+  if (!terms) msg("termsMsg", false, "Accept terms"); else msg("termsMsg", true, "");
+
+  const invalid = document.querySelectorAll("span").length &&
+    [...document.querySelectorAll("span")].some(s => s.textContent.includes("❌") || s.textContent);
+
+  if (!invalid && gender && terms) {
+    document.getElementById("success").textContent =
+      "✅ Form submitted successfully! Welcome to FitZone Gym.";
+  } else {
+    document.getElementById("success").textContent = "";
+  }
+}
+
+function msg(id, valid, errorText) {
+  const span = document.getElementById(id);
+  span.textContent = valid ? "✅ Valid" : "❌ " + errorText;
+}
+</script>
+</body>
+</html>

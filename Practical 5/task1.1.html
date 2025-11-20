@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Push operation in array");
+        ages = [12, 45, 23, 67, 34];
+        ages.push(15)
+        console.log(ages);
+        
+        console.log("Pop operation in array");
+        a = ages.pop()
+        console.log(a);
+
+        console.log("Printing length of array");
+        console.log(ages.length);
+        
+        console.log("Doubling of each age in array");
+        b = ages.map(x => x * 2)
+        console.log(b);
+
+        console.log("Cubing of each element in array");
+        c = ages.map(x => x ** 3)
+        console.log(c);
+    </script>
+</body>
+</html>

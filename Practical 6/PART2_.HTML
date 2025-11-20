@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Regex Demo</title>
+</head>
+<body>
+    <script>
+        let mobileRegex = /^[6-9]\d{9}$/;
+        let n = 9876543210;
+        document.write("Mobile valid? " + mobileRegex.test(n) + "<br><br>");
+
+        document.write("Invalid mobile? " + mobileRegex.test(1234567890) + "<br><br>");
+
+        let dateRegex = /\d{2}\/\d{2}\/\d{4}/g;
+        let str = "Today's date is 12/09/2025 and tomorrow will be 13/09/2025.";
+        document.write("Dates: " + str.match(dateRegex) + "<br><br>");
+
+        let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+        let pass = "StrongP@ss1";
+        document.write("Password valid? " + passwordRegex.test(pass) + "<br><br>");
+
+        let dupRegex = /\b(\w+)\s+\1\b/g;
+        let text = "This is is a test test";
+        document.write("Duplicates: " + text.match(dupRegex) + "<br><br>");
+
+        let hashtags = /#[A-Za-z0-9_]+/g;
+        let tweet = "Learning #JavaScript is #fun and #exciting!";
+        document.write("Hashtags: " + tweet.match(hashtags) + "<br><br>");
+    </script>   
+</body>
+</html>
+
+

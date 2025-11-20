@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Class Scheduler</title>
+<style>
+body {
+  font-family: Arial;
+  padding: 20px;
+  transition: background 0.5s, font-size 0.5s;
+}
+.session {
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.active {
+  background: #c8f7c5;
+}
+#countdown {
+  font-weight: bold;
+  font-size: 1.2em;
+}
+#addSession {
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+#addSession:hover {
+  background: #0056b3;
+}
+</style>
+</head>
+<body>
+<h2>Class Scheduler</h2>
+<div id="sessions">
+  <div class="session" data-time="09:00">HTML Basics - 9:00 AM</div>
+  <div class="session" data-time="10:00">CSS Design - 10:00 AM</div>
+  <div class="session" data-time="11:00">JavaScript Logic - 11:00 AM</div>
+</div>
+<button id="addSession">Add Session</button>
+<p id="countdown"></p>
+
+<script>
+function formatTime(m, s) {
+  const mm = m < 10 ? '0' + m : m;
+  const ss = s < 10 ? '0' + s : s;
+  return `${mm}:${ss}`;
+}
+
+function startCountdown(duration, display) {
+  let time = duration;
+  const timer = setInterval(() => {
+    const m = Math.floor(time / 60);
+    const s = time % 60;
+    display.textContent = `Next session starts in ${formatTime(m, s)}`;
+    display.style.color = time < 60 ? 'red' : 'black';
+    time--;
+    if (time < 0) {
+      clearInterval(timer);
+      display.textContent = "Session Started!";
+      display.style.color = 'green';
+    }
+  }, 1000);
+}
+
+function highlightActiveSession() {
+  const sessions = document.querySelectorAll('.session');
+  const h = new Date().getHours();
+  sessions.forEach(s => {
+    const hour = parseInt(s.dataset.time.split(':')[0]);
+    s.classList.toggle('active', hour === h);
+  });
+}
+
+function handleViewportChange() {
+  document.body.style.background = window.innerWidth < 600 ? '#f0f8ff' : 'white';
+  document.body.style.fontSize = window.innerWidth < 500 ? '14px' : '16px';
+}
+
+function addDynamicSessions() {
+  document.getElementById('sessions').addEventListener('click', e => {
+    if (e.target.classList.contains('session')) {
+      alert("You selected: " + e.target.textContent);
+    }
+  });
+}
+
+function enableAddSession() {
+  const btn = document.getElementById('addSession');
+  const sessions = document.getElementById('sessions');
+  btn.addEventListener('click', () => {
+    const t = prompt("Enter session time (HH:MM):", "12:00");
+    const n = prompt("Enter session title:", "New Session");
+    if (t && n) {
+      const d = document.createElement('div');
+      d.className = 'session';
+      d.dataset.time = t;
+      d.textContent = `${n} - ${t}`;
+      sessions.appendChild(d);
+    }
+  });
+}
+
+const countdown = document.getElementById('countdown');
+startCountdown(300, countdown);
+setInterval(highlightActiveSession, 60000);
+highlightActiveSession();
+window.addEventListener('resize', handleViewportChange);
+handleViewportChange();
+addDynamicSessions();
+enableAddSession();
+</script>
+</body>
+</html>

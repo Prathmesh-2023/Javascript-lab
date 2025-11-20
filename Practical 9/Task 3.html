@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form with sessionStorage</title>
+</head>
+<body>
+<h2>Contact Form</h2>
+<form>
+  <input type="text" id="name" placeholder="Name"><br><br>
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <textarea id="message" placeholder="Message"></textarea><br><br>
+  <button type="button" onclick="clearForm()">Clear</button>
+</form>
+
+<script>
+const fields = ["name", "email", "message"];
+
+fields.forEach(id => {
+  const val = sessionStorage.getItem(id);
+  if (val) document.getElementById(id).value = val;
+});
+
+fields.forEach(id => {
+  document.getElementById(id).addEventListener("input", e => {
+    sessionStorage.setItem(id, e.target.value);
+  });
+});
+
+function clearForm() {
+  fields.forEach(id => sessionStorage.removeItem(id));
+  fields.forEach(id => document.getElementById(id).value = "");
+}
+</script>
+</body>
+</html>

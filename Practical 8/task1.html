@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation Example</title>
+  <script>
+    function validateForm() {
+
+      let username = document.forms["myForm"]["username"].value;
+      let age = document.forms["myForm"]["age"].value;
+      let password = document.forms["myForm"]["password"].value;
+
+      if (username.trim() === "") {
+        alert("Username is required");
+        return false;
+      }
+      if (age.trim() === "") {
+        alert("Age is required");
+        return false;
+      }
+      if (password.trim() === "") {
+        alert("Password is required");
+        return false;
+      }
+
+      if (isNaN(age)) {
+        alert("Age must be a number");
+        return false;
+      }
+
+      age = Number(age);
+
+      if (password.length < 6) {
+        alert("Password must be at least 6 characters");
+        return false;
+      }
+
+      if (age < 18 || age > 60) {
+        alert("Age must be between 18 and 60");
+        return false;
+      }
+
+      alert("Form submitted successfully!");
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <h2>Validation Form</h2>
+  <form name="myForm" onsubmit="return validateForm()">
+    Username: <input type="text" name="username" required><br><br>
+    Age: <input type="text" name="age" required><br><br>
+    Password: <input type="password" name="password" required><br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>

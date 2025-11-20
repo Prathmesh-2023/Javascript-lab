@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Inventory Dashboard</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script defer src="script.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .controls {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    select, input {
+      padding: 6px 10px;
+      font-size: 14px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 80%;
+      margin: auto;
+      background: white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+    tr.low-stock {
+      background-color: #ff6b6b;  
+    }
+    .section-title {
+      text-align: center;
+      color: #444;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🛒 Product Inventory Dashboard</h1>
+
+  <div class="controls">
+    <select id="categoryFilter">
+      <option value="all">All Categories</option>
+    </select>
+    <input type="text" id="searchBox" placeholder="Search product by name...">
+  </div>
+
+  <h3 class="section-title">Data Loaded Using Fetch API</h3>
+  <table id="fetchTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <h3 class="section-title">Data Loaded Using jQuery $.getJSON()</h3>
+  <table id="jqueryTable">
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        console.log("Array of student objects");
+        student = [
+            {id: 1, name: "John", mark: 88},
+            {id: 2, name: "Sophia", mark: 95},
+            {id: 3, name: "Michael", mark: 45}
+        ]
+        console.log(student);
+
+        console.log("Names of all students:");
+        names = student.map(s => s.name)
+        console.log(names);
+
+        console.log("Students who scored more than 50 marks:");
+        marks = student.filter(s => s.mark > 50)
+        console.log(marks);
+
+        console.log("Average marks of the class:");
+        total = student.reduce((acc, s) => acc + s.mark, 0)
+        console.log(total/student.length);
+
+        console.log("__Report card of each student__");
+        student.forEach(s => {
+            console.log(`Id of student: ${s.id}`);
+            console.log(`${s.name} scored a total of ${s.mark} marks`);
+        });
+    </script>
+</body>
+</html>

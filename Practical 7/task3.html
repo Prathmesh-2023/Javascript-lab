@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Task List</h2>
+<input id="taskInput" placeholder="Enter a task">
+<button onclick="addTask()">Add Task</button>
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+    let li = document.createElement('li');
+    li.textContent = taskInput.value;
+
+    let edit = document.createElement('button');
+    edit.textContent = 'Edit';
+    edit.onclick = () => {
+        let newText = prompt('Edit task:', li.firstChild.textContent);
+        if (newText !== null) li.firstChild.textContent = newText;
+    };
+
+    li.appendChild(edit);
+    taskList.appendChild(li);
+    taskInput.value = '';
+}
+</script>
+</body>
+</html>

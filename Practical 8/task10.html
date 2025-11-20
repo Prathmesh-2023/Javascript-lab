@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Validations Example</title>
+  <style>
+    table {
+      border: 2px solid black;
+      border-collapse: collapse;
+      width: 500px;
+      margin: auto;
+    }
+    td {
+      border: none;
+      padding: 8px;
+    }
+    h2 {
+      text-align: center;
+    }
+  </style>
+  <script>
+    function validateForm() {
+      let username = document.getElementById("username").value.trim();
+      let age = document.getElementById("age").value.trim();
+      let password = document.getElementById("password").value;
+      let confirmPassword = document.getElementById("confirmPassword").value;
+      let email = document.getElementById("email").value.trim();
+      let phone = document.getElementById("phone").value.trim();
+      let gender = document.querySelector('input[name="gender"]:checked');
+      let city = document.getElementById("city").value;
+      let dob = new Date(document.getElementById("dob").value);
+      let today = new Date();
+      let file = document.getElementById("resume").files[0];
+
+      if (username === "") { alert("Username is required"); return false; }
+
+      if (isNaN(age)) { alert("Age must be a number"); return false; }
+
+      if (password.length < 6) { alert("Password must be at least 6 characters"); return false; }
+
+      age = Number(age);
+      if (age < 18 || age > 60) { alert("Age must be between 18 and 60"); return false; }
+
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) { alert("Invalid email format"); return false; }
+
+      if (password !== confirmPassword) { alert("Passwords do not match"); return false; }
+
+      if (!/^[0-9]+$/.test(phone)) { alert("Phone must contain only digits"); return false; }
+
+      let strongPass = /^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%^&+=]).{8,}$/;
+      if (!password.match(strongPass)) {
+        alert("Weak password. Use uppercase, lowercase, number & special char.");
+        return false;
+      }
+
+      if (!gender) { alert("Please select your gender"); return false; }
+
+      if (city === "") { alert("Please select a city"); return false; }
+
+      if (dob > today) { alert("Date of Birth cannot be in the future"); return false; }
+
+      if (file) {
+        if (file.size > 2 * 1024 * 1024) { alert("File too large (Max 2MB)"); return false; }
+        if (!file.name.endsWith(".pdf")) { alert("Only PDF files allowed"); return false; }
+      } else {
+        alert("Please upload your resume"); return false;
+      }
+
+      alert("Form submitted successfully!");
+      return true;
+    }
+
+    function liveUsernameCheck() {
+      let user = document.getElementById("username").value;
+      if (user.length < 3) {
+        document.getElementById("userError").innerText = "Must be at least 3 characters";
+      } else {
+        document.getElementById("userError").innerText = "";
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Form with All Validations</h2>
+  <form onsubmit="return validateForm()">
+    <table>
+      <tr>
+        <td><label>Username:</label></td>
+        <td><input type="text" id="username" oninput="liveUsernameCheck()" required></td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><span id="userError" style="color:red"></span></td>
+      </tr>
+      <tr>
+        <td><label>Age:</label></td>
+        <td><input type="text" id="age" required></td>
+      </tr>
+      <tr>
+        <td><label>Email:</label></td>
+        <td><input type="email" id="email" required></td>
+      </tr>
+      <tr>
+        <td><label>Phone:</label></td>
+        <td><input type="text" id="phone" required></td>
+      </tr>
+      <tr>
+        <td><label>Password:</label></td>
+        <td><input type="password" id="password" required></td>
+      </tr>
+      <tr>
+        <td><label>Confirm Password:</label></td>
+        <td><input type="password" id="confirmPassword" required></td>
+      </tr>
+      <tr>
+        <td><label>Gender:</label></td>
+        <td>
+          <input type="radio" name="gender" value="Male"> Male
+          <input type="radio" name="gender" value="Female"> Female
+        </td>
+      </tr>
+      <tr>
+        <td><label>City:</label></td>
+        <td>
+          <select id="city">
+            <option value="">--Select City--</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Chennai">Chennai</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td><label>Date of Birth:</label></td>
+        <td><input type="date" id="dob"></td>
+      </tr>
+      <tr>
+        <td><label>Resume (PDF, Max 2MB):</label></td>
+        <td><input type="file" id="resume"></td>
+      </tr>
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Submit">
+        </td>
+      </tr>
+    </table>
+  </form>
+</body>
+</html>

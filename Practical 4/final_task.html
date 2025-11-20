@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Library Management System</title>
+</head>
+<body>
+    <script>
+        function compareBooks() {
+  try {
+    let pages1 = parseInt(prompt("Enter number of pages in Book 1:"));
+    let pages2 = parseInt(prompt("Enter number of pages in Book 2:"));
+    if (isNaN(pages1) || isNaN(pages2)) throw "Invalid input";
+    if (pages1 > pages2) alert("Book 1 has more pages (" + pages1 + ")");
+    else if (pages2 > pages1) alert("Book 2 has more pages (" + pages2 + ")");
+    else alert("Both books have the same number of pages");
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+
+function factorialTicket() {
+  try {
+    let num = parseInt(prompt("Enter a number for factorial-based ticket ID:"));
+    if (isNaN(num) || num < 0) throw "Invalid input";
+    let fact = 1;
+    for (let i = 1; i <= num; i++) fact *= i;
+    alert("Your library ticket ID is: " + fact);
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+
+function checkLibraryNote() {
+  let note = prompt("Enter the note:");
+  if (note.toLowerCase().includes("library"))
+    alert("The note contains the word 'Library'");
+  else alert("The note does not contain the word 'Library'");
+}
+
+function rareBookNote() {
+  function storeNote() {
+    let note = prompt("Enter a rare book note:");
+    return function () {
+      return note;
+    };
+  }
+  let getNote = storeNote();
+  alert("Retrieved rare book note: " + getNote());
+}
+
+function isbnPalindrome() {
+  try {
+    let isbn = prompt("Enter ISBN number:").trim();
+    let reversed = isbn.split("").reverse().join("");
+    alert("Reversed ISBN: " + reversed);
+    if (isbn === reversed) alert("The ISBN is a palindrome");
+    else alert("The ISBN is not a palindrome");
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+
+function titlePalindrome() {
+  let title = prompt("Enter book title:")
+    .toLowerCase()
+    .replace(/\s+/g, "");
+  if (title === title.split("").reverse().join(""))
+    alert("The book title is a palindrome");
+  else alert("The book title is not a palindrome");
+}
+
+function sqrtPages() {
+  try {
+    let pages = parseFloat(prompt("Enter total pages read:"));
+    if (isNaN(pages) || pages < 0) throw "Invalid input";
+    let result = Math.sqrt(pages);
+    alert("Square root of " + pages + " pages = " + result.toFixed(2));
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+
+function primeShelf() {
+  try {
+    let num = parseInt(prompt("Enter shelf number:"));
+    if (isNaN(num) || num <= 1) {
+      alert("Not a prime number");
+      return;
+    }
+    for (let i = 2; i <= Math.sqrt(num); i++) {
+      if (num % i === 0) {
+        alert("Not a prime number");
+        return;
+      }
+    }
+    alert("Shelf number is prime");
+  } catch (e) {
+    alert("Error: " + e);
+  }
+}
+
+function menuBook() {
+  while (true) {
+    let choice = prompt(
+      " Library Management Menu \n1. Compare two books\n2. Generate factorial-based ticket ID\n3. Check if note contains 'Library'\n4. Store & retrieve rare book note\n5. Reverse ISBN and check palindrome\n6. Check if book title is palindrome\n7. Find square root of total pages read\n8. Check if shelf number is prime\n9. Exit\nEnter your choice (1-9):"
+    );
+    try {
+      choice = parseInt(choice);
+      if (choice === 1) compareBooks();
+      else if (choice === 2) factorialTicket();
+      else if (choice === 3) checkLibraryNote();
+      else if (choice === 4) rareBookNote();
+      else if (choice === 5) isbnPalindrome();
+      else if (choice === 6) titlePalindrome();
+      else if (choice === 7) sqrtPages();
+      else if (choice === 8) primeShelf();
+      else if (choice === 9) {
+        alert("Exiting... Goodbye!");
+        break;
+      } else alert("Invalid choice");
+    } catch (e) {
+      alert("Error: " + e);
+    }
+  }
+}
+
+menuBook();
+
+    </script>
+</body>
+</html>

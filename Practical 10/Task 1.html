@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Handling with Grades</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <h2>Student Records with Grades</h2>
+
+  <h3>Data from Fetch()</h3>
+  <table id="fetchTable" border="1" cellpadding="5"></table>
+
+  <h3>Data from $.getJSON()</h3>
+  <table id="jqueryTable" border="1" cellpadding="5"></table>
+
+  <script>
+    // ---------- Fetch API ----------
+    fetch('data.json')
+    .then(response => response.json())
+    .then(data => {
+        // Add grade key to each student
+        data = data.map(student => {
+        let grade = student.marks >= 80 ? "A" : student.marks >= 60 ? "B" : "C";
+        return { ...student, grade };
+        });
+
+        // Display table
+        let table = document.getElementById('fetchTable');
+        table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>";
+        data.forEach(s => {
+        table.innerHTML += `
+            <tr>
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.marks}</td>
+            <td>${s.grade}</td>
+            </tr>`;
+        });
+    })
+    .catch(error => console.error('Fetch Error:', error));
+
+
+    // ---------- jQuery AJAX ----------
+    $.getJSON('data.json', function(data) {
+    // Add grade key to each student
+    data = data.map(s => {
+        let grade = s.marks >= 80 ? "A" : s.marks >= 60 ? "B" : "C";
+        return { ...s, grade };
+    });
+
+    // Display table
+    let table = $('#jqueryTable');
+    table.append("<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>");
+    $.each(data, function(index, s) {
+        table.append(`
+        <tr>
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.marks}</td>
+            <td>${s.grade}</td>
+        </tr>`);
+    });
+    }).fail(function() {
+    console.log("Error loading JSON data with jQuery.");
+    });
+
+  </script>
+</body>
+</html>

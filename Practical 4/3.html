@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Prime number checker</title>
+</head>
+<body>
+    <script>
+        let primeChecker = (num) => {
+            try {                    
+                if (typeof num !== "number" || isNaN(num) || num < 0) {
+                    throw new Error("Input must be a valid number");
+                }
+                
+                if(num < 2) throw new Error("Number must be greater than 1");
+
+                for(let i=2; i < num/2 + 1; i++) {
+                    if(num%i === 0) {
+                        console.log(`${num} is not prime`)
+                        return;
+                    }
+                }
+                console.log(`${num} is prime`);
+                return;
+            } 
+            catch (err) {
+                console.log("Error:", err.message);
+            }
+        }
+        primeChecker(7);
+        primeChecker(10);
+        primeChecker(-5);
+        primeChecker("abc");
+    </script>
+</body>
+</html>

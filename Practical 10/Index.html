@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Handling with Fetch and jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <h2>Student Records (Using Fetch and jQuery AJAX)</h2>
+
+  <h3>Data from Fetch()</h3>
+  <table id="fetchTable" border="1" cellpadding="5"></table>
+
+  <h3>Data from $.getJSON()</h3>
+  <table id="jqueryTable" border="1" cellpadding="5"></table>
+
+  <script>
+    // ---------- Fetch API ----------
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        let table = document.getElementById('fetchTable');
+        table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Marks</th></tr>";
+        data.forEach(student => {
+          table.innerHTML += `
+            <tr>
+              <td>${student.id}</td>
+              <td>${student.name}</td>
+              <td>${student.marks}</td>
+            </tr>`;
+        });
+      })
+      .catch(error => console.error('Fetch Error:', error));
+
+    // ---------- jQuery AJAX ----------
+    $.getJSON('data.json', function(data) {
+      let table = $('#jqueryTable');
+      table.append("<tr><th>ID</th><th>Name</th><th>Marks</th></tr>");
+      $.each(data, function(index, student) {
+        table.append(`
+          <tr>
+            <td>${student.id}</td>
+            <td>${student.name}</td>
+            <td>${student.marks}</td>
+          </tr>`);
+      });
+    }).fail(function() {
+      console.log("Error loading JSON data with jQuery.");
+    });
+
+  </script>
+</body>
+</html>

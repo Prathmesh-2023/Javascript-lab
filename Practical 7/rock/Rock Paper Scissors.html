@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Rock Paper Scissors</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+    img {
+        width: 100px;
+        margin: 10px;
+        cursor: pointer;
+    }
+    .gameImg {
+        width: 110px;
+        margin: 10px;
+    }
+    #result {
+        font-size: 20px;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+</style>
+<body>
+  <h2>Rock Paper Scissors</h2>
+
+  <div>
+    <img src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/1024px/270a.png" 
+         alt="Rock" onclick="play('rock')">
+    <img class="gameImg" src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/1024px/1f590.png" 
+         alt="Paper" onclick="play('paper')">
+    <img class="gameImg" src="https://images.emojiterra.com/google/noto-emoji/unicode-16.0/color/512px/270c.png" 
+         alt="Scissors" onclick="play('scissors')">
+  </div>
+
+  <p id="result"></p>
+  <p>
+    Player: <span id="player">0</span> | 
+    Computer: <span id="computer">0</span> | 
+    Draws: <span id="draws">0</span>
+  </p>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+    let drawCount = 0;
+
+    function play(playerChoice) {
+      const choices = ["rock", "paper", "scissors"];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      let result = "";
+      let color = "";
+
+      if (playerChoice === computerChoice) {
+        result = "Draw! Both chose " + playerChoice;
+        color = "gray";
+        drawCount++;
+      } else if (
+        (playerChoice === "rock" && computerChoice === "scissors") ||
+        (playerChoice === "paper" && computerChoice === "rock") ||
+        (playerChoice === "scissors" && computerChoice === "paper")
+      ) {
+        result = "You Win! " + playerChoice + " beats " + computerChoice;
+        color = "green";
+        playerScore++;
+      } else {
+        result = "You Lose! " + computerChoice + " beats " + playerChoice;
+        color = "red";
+        computerScore++;
+      }
+
+      const resultE1 = document.getElementById("result");
+      resultE1.textContent = result;
+      resultE1.style.color = color;
+
+      document.getElementById("player").textContent = playerScore;
+      document.getElementById("computer").textContent = computerScore;
+      document.getElementById("draws").textContent = drawCount;
+    }
+  </script>
+</body>
+</html>

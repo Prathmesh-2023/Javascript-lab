@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Handling with Delay Simulation</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 45%;
+      margin-bottom: 20px;
+    }
+    th, td {
+      border: 1px solid #333;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .highlight {
+      background-color: #b2f5b2; /* light green */
+    }
+    .loading {
+      color: #ff6600;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h2>Student Records (with Simulated Delay in Fetch)</h2>
+
+  <h3>Using Fetch() (Simulated 2 sec Delay)</h3>
+  <p id="fetchStatus" class="loading">Loading data, please wait...</p>
+  <table id="fetchTable"></table>
+
+  <h3>Using jQuery $.getJSON()</h3>
+  <table id="jqueryTable"></table>
+
+  <script>
+    // ---------- Using Fetch API with Simulated Delay ----------
+    setTimeout(() => {
+    fetch('data.json')
+        .then(response => response.json())
+        .then(data => {
+        document.getElementById('fetchStatus').textContent = "Data loaded successfully! ✅";
+
+        // Add grade key
+        data = data.map(student => {
+            let grade = student.marks >= 80 ? "A" : student.marks >= 60 ? "B" : "C";
+            return { ...student, grade };
+        });
+
+        let table = document.getElementById('fetchTable');
+        table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>";
+
+        data.forEach(s => {
+            let row = `
+            <tr class="${s.marks > 90 ? 'highlight' : ''}">
+                <td>${s.id}</td>
+                <td>${s.name}</td>
+                <td>${s.marks}</td>
+                <td>${s.grade}</td>
+            </tr>`;
+            table.innerHTML += row;
+        });
+        })
+        .catch(error => console.error('Fetch Error:', error));
+    }, 2000); // 2-second simulated delay
+
+
+    // ---------- Using jQuery $.getJSON ----------
+    $.getJSON('data.json', function(data) {
+    data = data.map(s => {
+        let grade = s.marks >= 80 ? "A" : s.marks >= 60 ? "B" : "C";
+        return { ...s, grade };
+    });
+
+    let table = $('#jqueryTable');
+    table.append("<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>");
+
+    $.each(data, function(index, s) {
+        let row = `
+        <tr class="${s.marks > 90 ? 'highlight' : ''}">
+            <td>${s.id}</td>
+            <td>${s.name}</td>
+            <td>${s.marks}</td>
+            <td>${s.grade}</td>
+        </tr>`;
+        table.append(row);
+    });
+    }).fail(function() {
+    console.log("Error loading JSON data with jQuery.");
+    });
+
+  </script>
+</body>
+</html>
